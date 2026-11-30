@@ -154,6 +154,11 @@ class ProfilePage extends StatelessWidget {
                     onTap: () => context.push('/files'),
                   ),
                   _MenuTile(
+                    icon: Icons.sports_esports_rounded,
+                    label: 'الألعاب التعليمية',
+                    onTap: () => context.push('/game-links'),
+                  ),
+                  _MenuTile(
                     icon: Icons.edit_rounded,
                     label: 'تعديل الملف الشخصي',
                     onTap: () => context.push('/profile/edit'),

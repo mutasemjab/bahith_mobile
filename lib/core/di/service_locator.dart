@@ -70,6 +70,9 @@ import '../../features/teachers/presentation/cubit/teachers_cubit.dart';
 import '../../features/weekly_planner/data/repositories/weekly_planner_repository_impl.dart';
 import '../../features/weekly_planner/domain/repositories/weekly_planner_repository.dart';
 import '../../features/weekly_planner/presentation/cubit/weekly_planner_cubit.dart';
+import '../../features/game_links/data/repositories/game_link_repository_impl.dart';
+import '../../features/game_links/domain/repositories/game_link_repository.dart';
+import '../../features/game_links/presentation/cubit/game_links_cubit.dart';
 import '../../features/worksheets/data/repositories/worksheet_repository_impl.dart';
 import '../../features/worksheets/domain/repositories/worksheet_repository.dart';
 import '../../features/worksheets/presentation/cubit/worksheet_detail_cubit.dart';
@@ -174,6 +177,12 @@ Future<void> setupServiceLocator() async {
   );
   sl.registerFactory(() => WorksheetsCubit(sl()));
   sl.registerFactory(() => WorksheetDetailCubit(sl()));
+
+  // Game links
+  sl.registerLazySingleton<GameLinkRepository>(
+    () => GameLinkRepositoryImpl(sl()),
+  );
+  sl.registerFactory(() => GameLinksCubit(sl()));
 
   // Educational notes
   sl.registerLazySingleton<NoteRepository>(() => NoteRepositoryImpl(sl()));

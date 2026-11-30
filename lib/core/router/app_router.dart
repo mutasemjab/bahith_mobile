@@ -22,6 +22,8 @@ import '../../features/exams/presentation/pages/exam_detail_page.dart';
 import '../../features/exams/presentation/pages/exam_take_page.dart';
 import '../../features/exams/presentation/pages/exams_page.dart';
 import '../../features/files/presentation/pages/files_page.dart';
+import '../../features/game_links/presentation/pages/game_links_page.dart';
+import '../../features/game_links/presentation/pages/game_webview_page.dart';
 import '../../features/home/presentation/pages/home_page.dart';
 import '../../features/notifications/presentation/pages/notifications_page.dart';
 import '../../features/previous_year_exams/presentation/pages/previous_year_exam_detail_page.dart';
@@ -267,6 +269,24 @@ GoRouter buildAppRouter() {
         parentNavigatorKey: _rootNavigatorKey,
         builder: (_, state) => WorksheetDetailPage(
           worksheetId: int.parse(state.pathParameters['id']!),
+        ),
+      ),
+      GoRoute(
+        path: '/game-links',
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (_, state) => GameLinksPage(
+          subjectId: int.tryParse(
+            state.uri.queryParameters['subject_id'] ?? '',
+          ),
+          subjectName: state.uri.queryParameters['subject_name'],
+        ),
+      ),
+      GoRoute(
+        path: '/game-links/play',
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (_, state) => GameWebViewPage(
+          url: state.uri.queryParameters['url'] ?? '',
+          title: state.uri.queryParameters['title'],
         ),
       ),
       GoRoute(

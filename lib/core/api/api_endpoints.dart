@@ -60,6 +60,10 @@ class ApiEndpoints {
   static const worksheets = '/worksheets';
   static String worksheet(int id) => '/worksheets/$id';
 
+  // Game links (educational online games)
+  static const gameLinks = '/game-links';
+  static String gameLink(int id) => '/game-links/$id';
+
   // Profile
   static const profile = '/profile';
   static const myCourses = '/my-courses';
